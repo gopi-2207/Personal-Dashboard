@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Start Page</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="top">
+      <div>
+        <h1 id="greeting">Hello</h1>
+        <p id="date" class="muted"></p>
+      </div>
+      <div class="top-right">
+        <div id="clock" class="clock">--:--</div>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">🌓</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- Weather -->
+      <section class="card" id="weather-card" aria-labelledby="weather-title">
+        <div class="card-head">
+          <h2 id="weather-title">Weather</h2>
+          <div class="unit-toggle" role="group" aria-label="Temperature unit">
+            <button type="button" id="unit-c" class="unit active">°C</button>
+            <button type="button" id="unit-f" class="unit">°F</button>
+          </div>
+        </div>
+
+        <form id="weather-form" class="row" autocomplete="off">
+          <input id="city-input" type="text" placeholder="Search a city…" aria-label="City name" required>
+          <button type="submit" class="btn">Search</button>
+          <button type="button" id="locate-btn" class="btn secondary" title="Use my location">📍</button>
+        </form>
+
+        <div id="weather-status" class="muted small" role="status">Loading weather…</div>
+
+        <div id="weather-body" class="weather-body" hidden>
+          <div class="weather-main">
+            <span id="weather-icon" class="weather-icon" aria-hidden="true">⛅</span>
+            <div>
+              <div id="weather-temp" class="weather-temp">--°</div>
+              <div id="weather-desc" class="muted">--</div>
+            </div>
+          </div>
+          <div id="weather-place" class="weather-place">--</div>
+          <ul class="weather-stats">
+            <li><span class="muted small">Feels like</span><strong id="w-feels">--</strong></li>
+            <li><span class="muted small">Humidity</span><strong id="w-humidity">--</strong></li>
+            <li><span class="muted small">Wind</span><strong id="w-wind">--</strong></li>
+            <li><span class="muted small">High / Low</span><strong id="w-range">--</strong></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- To-dos -->
+      <section class="card" aria-labelledby="todo-title">
+        <div class="card-head">
+          <h2 id="todo-title">To-do</h2>
+          <span id="todo-count" class="badge">0 left</span>
+        </div>
+
+        <form id="todo-form" class="row" autocomplete="off">
+          <input id="todo-input" type="text" placeholder="Add a task…" aria-label="New task" maxlength="200" required>
+          <button type="submit" class="btn">Add</button>
+        </form>
+
+        <ul id="todo-list" class="list"></ul>
+        <p id="todo-empty" class="muted small empty" hidden>Nothing to do. Enjoy the calm ✨</p>
+
+        <button type="button" id="clear-done" class="link-btn">Clear completed</button>
+      </section>
+
+      <!-- Bookmarks -->
+      <section class="card wide" aria-labelledby="bm-title">
+        <div class="card-head">
+          <h2 id="bm-title">Bookmarks</h2>
+        </div>
+
+        <form id="bm-form" class="row" autocomplete="off">
+          <input id="bm-name" type="text" placeholder="Name" aria-label="Bookmark name" maxlength="40" required>
+          <input id="bm-url" type="text" placeholder="example.com" aria-label="Bookmark URL" required>
+          <button type="submit" class="btn">Add</button>
+        </form>
+        <div id="bm-error" class="error small" role="alert" hidden></div>
+
+        <ul id="bm-list" class="bookmarks"></ul>
+      </section>
+    </div>
+
+    <footer class="muted small footer">Your data is saved only in this browser.</footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
